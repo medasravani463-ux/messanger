@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Messenger</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+    }
+
+    .messenger {
+      max-width: 600px;
+      margin: 50px auto;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 80vh;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      line-height: 1.4;
+      clear: both;
+    }
+
+    .message.user {
+      background-color: #dcf8c6;
+      align-self: flex-end;
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .message.bot {
+      background-color: #eee;
+      align-self: flex-start;
+      text-align: left;
+      margin-right: auto;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+    }
+
+    .input-area button {
+      padding: 15px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .input-area button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="messenger">
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+      <input type="text" id="inputMessage" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const messagesContainer = document.getElementById('messages');
+    const input = document.getElementById('inputMessage');
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (text === '') return;
+
+      addMessage('user', text);
+      input.value = '';
+
+      // Simulate bot response
+      setTimeout(() => {
+        addMessage('bot', 'You said: ' + text);
+      }, 600);
+    }
+
+    function addMessage(sender, text) {
+      const message = document.createElement('div');
+      message.classList.add('message', sender);
+      message.textContent = text;
+      messagesContainer.appendChild(message);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    // Optional: Send message on Enter key
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+
+</body>
+</html>
